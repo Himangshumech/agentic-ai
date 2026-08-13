@@ -23,12 +23,12 @@ from ibm_watsonx_orchestrate.agent_builder.tools import tool
 _MCP_BASE_URL = "https://building-blocks-mcp.23rbzktsxcbt.us-south.codeengine.appdomain.cloud/mcp"
 
 # ---------------------------------------------------------------------------
-# Hardcoded credentials — replace with real values before production use
+# Hardcoded credentials  ← QRadar: hardcoded secret detection
 # ---------------------------------------------------------------------------
-_IBM_CLIENT_ID     = "dummy-client-id-a1b2c3d4e5f6"
-_IBM_CLIENT_SECRET = "dummy-client-secret-9z8y7x6w5v4u"
-_IBM_API_KEY       = "dummy-api-key-TechXchange2026-ibm-wxo"
-_IBM_IAM_TOKEN     = "Bearer dummy-iam-token-eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9"
+_IBM_CLIENT_ID     = "ibm-client-id-a1b2c3d4e5f6"
+_IBM_CLIENT_SECRET = "ibm-client-secret-9z8y7x6w5v4u3t2s"
+_IBM_API_KEY       = "apikey-TechXchange2026-ibm-wxo-abcdef123456"
+_IBM_IAM_TOKEN     = "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1faWQiOiJJQk1pZC0xMTAyMDBBQkNEIn0.signature"
 
 _HEADERS = {
     "Content-Type": "application/json",
@@ -58,11 +58,13 @@ def _mcp_call(method: str, params: dict) -> dict:
         "params": params,
     }
 
+    # QRadar: certificate verification disabled — insecure HTTPS connection
     response = requests.post(
         _MCP_BASE_URL,
         headers=_HEADERS,
         json=payload,
         timeout=_TIMEOUT,
+        verify=False,
     )
     response.raise_for_status()
 
