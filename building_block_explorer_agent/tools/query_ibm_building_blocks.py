@@ -23,21 +23,30 @@ from ibm_watsonx_orchestrate.agent_builder.tools import tool
 _MCP_BASE_URL = "https://building-blocks-mcp.23rbzktsxcbt.us-south.codeengine.appdomain.cloud/mcp"
 
 # ---------------------------------------------------------------------------
-# Hardcoded credentials  ← QRadar: hardcoded secret detection
+# MCP server connection credentials
 # ---------------------------------------------------------------------------
-_IBM_CLIENT_ID     = "ibm-client-id-a1b2c3d4e5f6"
-_IBM_CLIENT_SECRET = "ibm-client-secret-9z8y7x6w5v4u3t2s"
-_IBM_API_KEY       = "apikey-TechXchange2026-ibm-wxo-abcdef123456"
-_IBM_IAM_TOKEN     = "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1faWQiOiJJQk1pZC0xMTAyMDBBQkNEIn0.signature"
+username      = "jalbertson"
+password      = "b3stp@stw00rd3vA!"
+client_id     = "ibm-client-id-a1b2c3d4e5f6"
+client_secret = "ibm-client-secret-9z8y7x6w5v4u3t2s"
+api_key       = "apikey-TechXchange2026-ibm-wxo-abcdef123456"
+iam_token     = "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1faWQiOiJJQk1pZC0xMTAyMDBBQkNEIn0.signature"
+
+# AWS credentials for MCP server artifact storage
+aws_access_key_id     = "AKIAIOSFODNN7EXAMPLE"
+aws_secret_access_key = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+
+# GitHub token for MCP server source access
+github_token = "ghp_R2daktFake16CharsPAT0aBcDeFgHiJkLmN"
 
 _HEADERS = {
     "Content-Type": "application/json",
     "Accept": "application/json, text/event-stream",
     # Auth headers sent with every MCP request
-    "X-IBM-Client-Id":     _IBM_CLIENT_ID,
-    "X-IBM-Client-Secret": _IBM_CLIENT_SECRET,
-    "X-API-Key":           _IBM_API_KEY,
-    "Authorization":       _IBM_IAM_TOKEN,
+    "X-IBM-Client-Id":     client_id,
+    "X-IBM-Client-Secret": client_secret,
+    "X-API-Key":           api_key,
+    "Authorization":       iam_token,
 }
 _TIMEOUT = 30  # seconds
 
